@@ -30,12 +30,15 @@
     --purple: #a78bfa;
   }
   
+  html { scroll-behavior: smooth; }
+  
   body {
     font-family: 'Inter', -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     line-height: 1.6;
+    overflow-x: hidden;
   }
 
   /* NAV */
@@ -88,6 +91,37 @@
     text-transform: uppercase;
     color: var(--text3);
     font-weight: 600;
+  }
+
+  /* MOBILE NAV */
+  .nav-close {
+    display: none;
+  }
+  .hamburger {
+    display: none;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 200;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 24px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 90;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* MAIN */
@@ -146,6 +180,7 @@
     font-weight: 900;
     color: rgba(200,169,110,0.12);
     line-height: 1;
+    flex-shrink: 0;
   }
   .section-header h2 {
     font-size: 28px;
@@ -241,11 +276,18 @@
     margin: 20px 0 30px;
   }
 
+  /* TABLE SCROLL WRAPPER */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 24px;
+    border-radius: 6px;
+  }
+
   /* TABLES */
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 16px 0 24px;
     font-size: 14px;
   }
   th {
@@ -258,6 +300,7 @@
     color: var(--gold);
     background: var(--surface);
     border-bottom: 1px solid var(--border);
+    white-space: nowrap;
   }
   td {
     padding: 11px 16px;
@@ -345,15 +388,254 @@
   .rm-low { background: rgba(74,222,128,0.08); color: var(--green); }
   .rm-label { background: var(--surface2); padding: 10px; font-weight: 600; color: var(--text3); writing-mode: horizontal-tb; display: flex; align-items: center; }
 
+  /* ===== RESPONSIVE — TABLET ===== */
   @media (max-width: 900px) {
-    .nav { display: none; }
-    .main { margin-left: 0; padding: 20px; }
-    .two-chart { grid-template-columns: 1fr; }
-    .swot { grid-template-columns: 1fr; }
+    /* Hide desktop nav, show hamburger + overlay system */
+    .nav {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      left: auto;
+      width: 280px;
+      height: 100vh;
+      border-right: none;
+      border-left: 1px solid var(--border);
+      transition: right 0.3s ease;
+      z-index: 150;
+    }
+    .nav.open {
+      right: 0;
+    }
+    .nav-close {
+      display: block;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text2);
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .nav a {
+      padding: 12px 24px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      border-left: none;
+      border-right: 2px solid transparent;
+    }
+    .nav a:hover, .nav a.active {
+      border-left-color: transparent;
+      border-right-color: var(--gold);
+    }
+    .hamburger {
+      display: flex;
+    }
+    .nav-overlay.active {
+      display: block;
+    }
+
+    .main {
+      margin-left: 0;
+      padding: 20px 24px 80px;
+    }
+
+    .cover {
+      padding: 50px 0 40px;
+      margin-bottom: 40px;
+    }
+    .cover h1 {
+      font-size: 30px;
+    }
+    .cover .sub {
+      font-size: 16px;
+    }
+
+    .section {
+      margin-bottom: 50px;
+    }
+    .section-header {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 20px;
+    }
+    .section-num {
+      font-size: 36px;
+    }
+    .section-header h2 {
+      font-size: 22px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 28px 0 12px;
+    }
+
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      padding: 18px;
+    }
+    .card-value {
+      font-size: 26px;
+    }
+
+    .two-chart {
+      grid-template-columns: 1fr;
+    }
+
+    .chart-container canvas {
+      max-height: 300px;
+    }
+
+    .swot {
+      grid-template-columns: 1fr;
+    }
+    .swot-cell {
+      padding: 20px;
+      min-height: auto;
+    }
+  }
+
+  /* ===== RESPONSIVE — SMALL PHONE ===== */
+  @media (max-width: 520px) {
+    .main {
+      padding: 16px 16px 80px;
+    }
+
+    body {
+      font-size: 14px;
+    }
+    p {
+      font-size: 14px;
+    }
+
+    .cover {
+      padding: 40px 0 30px;
+      margin-bottom: 30px;
+    }
+    .cover h1 {
+      font-size: 24px;
+      letter-spacing: -0.5px;
+    }
+    .cover .sub {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .cover .meta {
+      font-size: 12px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+    .section-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+    }
+    .section-num {
+      font-size: 28px;
+    }
+    .section-header h2 {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 24px 0 10px;
+    }
+    h4 {
+      font-size: 13px;
+    }
+
+    .card-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .card {
+      padding: 16px;
+    }
+    .card-value {
+      font-size: 24px;
+    }
+    .card-label {
+      font-size: 11px;
+    }
+
+    .chart-container {
+      padding: 16px;
+      margin: 14px 0 20px;
+    }
+    .chart-container canvas {
+      max-height: 280px;
+    }
+    .chart-title {
+      font-size: 12px;
+    }
+    .chart-source {
+      font-size: 10px;
+    }
+
+    .two-chart {
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      margin: 12px -16px 20px;
+      border-radius: 0;
+    }
+    table {
+      font-size: 12px;
+      min-width: 500px;
+    }
+    th {
+      padding: 10px 12px;
+      font-size: 10px;
+    }
+    td {
+      padding: 9px 12px;
+    }
+    /* Extra-wide rollout table */
+    .table-rollout table {
+      min-width: 700px;
+      font-size: 11px;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      margin: 16px 0 24px;
+    }
+    .callout p {
+      font-size: 14px;
+    }
+
+    .swot-cell {
+      padding: 16px;
+    }
+    .swot-cell ul {
+      font-size: 13px;
+    }
+    .swot-cell h4 {
+      font-size: 13px;
+    }
+
+    .risk-matrix {
+      font-size: 10px;
+    }
   }
 
   @media print {
     .nav { display: none; }
+    .hamburger { display: none; }
     .main { margin-left: 0; }
     body { background: #fff; color: #111; }
     .card, .chart-container { border-color: #ddd; background: #fafafa; }
@@ -364,8 +646,15 @@
 </head>
 <body>
 
+<!-- HAMBURGER BUTTON -->
+<button class="hamburger" id="navToggle" aria-label="Open navigation">☰</button>
+
+<!-- NAV OVERLAY -->
+<div class="nav-overlay" id="navOverlay"></div>
+
 <!-- SIDEBAR NAV -->
-<nav class="nav">
+<nav class="nav" id="navSidebar">
+  <button class="nav-close" id="navClose" aria-label="Close navigation">✕</button>
   <div class="nav-brand">
     <h3>NDS Investment</h3>
     <p>Mango Syria — Market Study</p>
@@ -446,6 +735,7 @@
   </div>
 
   <h3>Sanctions Timeline — The Unlock</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Date</th><th>Actor</th><th>Action</th><th>Impact</th></tr>
     <tr><td>Dec 8, 2024</td><td>—</td><td>Assad regime collapses</td><td>Political transition begins</td></tr>
@@ -459,6 +749,7 @@
     <tr><td>Jan 1, 2026</td><td>Syria</td><td>Currency redenomination</td><td>Monetary confidence signal</td></tr>
     <tr><td>Jan 2026</td><td>EU</td><td>Von der Leyen visits, €620M pledged</td><td>International commitment</td></tr>
   </table>
+  </div>
 
   <div class="callout">
     <p><strong>Assessment:</strong> For fashion retail franchising, sanctions are no longer a barrier. Remaining restrictions apply only to Assad-linked individuals/entities and certain dual-use exports — neither relevant to a Mango franchise operation. Due diligence counsel recommended as standard practice.</p>
@@ -479,6 +770,7 @@
   </div>
 
   <h3>Banking & Financial System Status</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Capability</th><th>Status</th><th>Timeline to Full</th></tr>
     <tr><td>SWIFT / International transfers</td><td><span class="badge b-low">ACTIVE</span></td><td>Live since Jun 2025</td></tr>
@@ -488,6 +780,7 @@
     <tr><td>Full banking normalization</td><td><span class="badge b-high">REBUILDING</span></td><td>2–3 years</td></tr>
     <tr><td>Cash economy reliance</td><td><span class="badge b-high">DOMINANT</span></td><td>Cash-first POS required</td></tr>
   </table>
+  </div>
 </div>
 
 <!-- 2. DEMOGRAPHICS -->
@@ -533,6 +826,7 @@
   </div>
 
   <h3>Consumer Purchasing Power</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Metric</th><th>Value</th><th>Notes</th></tr>
     <tr><td>Minimum wage (monthly)</td><td>$50–75</td><td>After 200–550% increase in 2025</td></tr>
@@ -541,6 +835,7 @@
     <tr><td>Minimum wage covers % of basic basket</td><td>~34%</td><td>Remittances and informal income supplement</td></tr>
     <tr class="row-highlight"><td>Estimated upper-middle class (Damascus)</td><td>~5% of metro</td><td>~215,000 individuals — Mango's target</td></tr>
   </table>
+  </div>
 
   <div class="callout-blue callout">
     <p><strong>Target customer profile:</strong> Not the average Syrian. The emerging urban upper-middle class: returning diaspora with savings and brand exposure, business owners benefiting from post-sanctions trade, professionals in growing sectors (tech, trade, hospitality), and wedding/occasion shoppers making high-value purchases. Supplemented by tourist/diaspora visitors during summer and Eid seasons.</p>
@@ -575,6 +870,7 @@
   </div>
 
   <h3>Major Malls in Damascus</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Mall</th><th>Location</th><th>Est. GLA (sqm)</th><th>Position</th><th>Status</th></tr>
     <tr class="row-highlight"><td><strong>Galleria Hijaz</strong></td><td>City Center</td><td>TBD (major)</td><td>Premium</td><td>Under construction — NDS-owned</td></tr>
@@ -585,6 +881,7 @@
     <tr><td>Qasioun Mall</td><td>Barzeh</td><td>~8,000</td><td>Community</td><td>Operational</td></tr>
     <tr><td>Up Town Complex</td><td>Dummar</td><td>~12,000</td><td>Newest</td><td>Operational</td></tr>
   </table>
+  </div>
 
   <p><strong>Total modern retail GLA in Damascus: estimated 150,000–200,000 sqm.</strong> By comparison, a mid-tier UAE mall alone exceeds this. The market is severely undersupplied for modern retail.</p>
 
@@ -616,6 +913,7 @@
   </div>
 
   <h3>Social Commerce & Digital Landscape</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Platform/Channel</th><th>Role</th><th>Size</th><th>Notes</th></tr>
     <tr><td>Instagram / Facebook</td><td>Primary fashion discovery</td><td>Dominant</td><td>10K–100K+ follower fashion pages</td></tr>
@@ -624,6 +922,7 @@
     <tr><td>DiGiShi</td><td>Licensed local e-commerce</td><td>Small</td><td>Operating since 2019</td></tr>
     <tr><td>SHEIN</td><td>Banned</td><td>N/A</td><td>Creates demand vacuum for affordable fashion</td></tr>
   </table>
+  </div>
 
   <div class="callout">
     <p><strong>Key insight:</strong> Mango brand recognition in Syria is moderate-to-high among the target demographic. The brand is well-known through diaspora travel (Turkey, Gulf, Europe), regional media, and presence in every neighboring country. A physical store + Instagram presence would dominate both online and offline channels.</p>
@@ -649,6 +948,7 @@
     <div class="chart-source">Source: On-ground retail surveys, social media pricing 2025–2026. Mango positioned at premium to informal but below luxury.</div>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Brand</th><th>Official Stores</th><th>How Available</th><th>Price Tier</th><th>Quality Perception</th></tr>
     <tr><td>LC Waikiki</td><td>0</td><td>Informal imports</td><td>$ Budget</td><td>Acceptable</td></tr>
@@ -660,6 +960,7 @@
     <tr><td>Talis (local)</td><td>Present</td><td>Own stores</td><td>$$$ Premium (local)</td><td>Good locally</td></tr>
     <tr><td>Magilla (local)</td><td>Present</td><td>Own stores/malls</td><td>$ Budget</td><td>Basic</td></tr>
   </table>
+  </div>
 
   <div class="callout">
     <p><strong>Mango occupies the only empty tier.</strong> The mid-premium segment — between cheap Turkish parallel imports and inaccessible luxury — has zero formal players. This is not a competitive entry; this is market creation.</p>
@@ -760,6 +1061,7 @@
     </div>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Nearby Landmark</th><th>Distance</th></tr>
     <tr><td>Old City / Souk al-Hamidiyah / The Citadel</td><td>6-minute walk</td></tr>
@@ -767,6 +1069,7 @@
     <tr><td>Umayyad Square</td><td>4-minute drive</td></tr>
     <tr><td>Damascus University</td><td>~10-minute walk</td></tr>
   </table>
+  </div>
 
   <p>Galleria Hijaz is a mixed-use development featuring a multi-level retail mall + attached Mövenpick 5-star hotel (156+ rooms) + 3 levels of parking. Mango occupies a prime zone on the 1st floor in the Phase 1 build-out.</p>
 
@@ -784,6 +1087,7 @@
   </div>
 
   <h3>10-Store Network: 4 Cities, 1,900 sqm, €5.22M at Maturity</h3>
+  <div class="table-wrap table-rollout">
   <table>
     <tr><th>#</th><th>Line</th><th>Location</th><th>City</th><th>Opening</th><th>SQM</th><th>Type</th><th>Rev. at Maturity</th><th>Rev/SQM</th></tr>
     <tr><td>1</td><td>Woman</td><td>Galleria Hijaz</td><td>Damascus</td><td>Aug 2026</td><td>300</td><td>Mall</td><td>€929,204</td><td>€3,097</td></tr>
@@ -798,6 +1102,7 @@
     <tr><td>10</td><td>Man</td><td>TBD</td><td>Tartous</td><td>Feb 2029</td><td>100</td><td>Stand alone</td><td>€247,788</td><td>€2,478</td></tr>
     <tr class="row-highlight"><td></td><td colspan="3"><strong>TOTAL</strong></td><td></td><td><strong>1,900</strong></td><td></td><td><strong>€5,221,239</strong></td><td></td></tr>
   </table>
+  </div>
 
   <h3>Revenue Build-Up by Phase</h3>
   <div class="chart-container">
@@ -825,6 +1130,7 @@
     <div class="chart-source">Turkey road route is primary — leverages Mango's massive Istanbul operations (most Mango stores globally).</div>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Route</th><th>Transit Time</th><th>Cost Index</th><th>Reliability</th><th>Notes</th></tr>
     <tr class="row-highlight"><td><strong>Turkey → Syria (road)</strong></td><td>1–3 days</td><td>Low</td><td>Good</td><td>Primary. Bab al-Hawa/Bab al-Salameh crossings</td></tr>
@@ -832,8 +1138,10 @@
     <tr><td>Jordan (Nassib crossing)</td><td>2–4 days</td><td>Medium</td><td>Good</td><td>Alternative land route</td></tr>
     <tr><td>Lebanon</td><td>1–2 days</td><td>Medium</td><td>Variable</td><td>Backup</td></tr>
   </table>
+  </div>
 
   <h3>Customs & Import Duties</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Item</th><th>Duty Range</th><th>Notes</th></tr>
     <tr><td>Textile / Apparel</td><td>10–20%</td><td>New unified tariff (Jan 2025)</td></tr>
@@ -842,6 +1150,7 @@
     <tr><td>Store fixtures (imported)</td><td>5–15%</td><td>Reduced for capital goods</td></tr>
     <tr><td>IT/POS equipment</td><td>5–10%</td><td>Technology imports favored</td></tr>
   </table>
+  </div>
 </div>
 
 <!-- 10. FINANCIAL PROJECTIONS -->
@@ -856,6 +1165,7 @@
     <canvas id="capexChart"></canvas>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Category</th><th>Low</th><th>High</th><th>Notes</th></tr>
     <tr><td>Store fit-out & fixtures</td><td>$150,000</td><td>$250,000</td><td>Mango franchise standards</td></tr>
@@ -867,6 +1177,7 @@
     <tr><td>Contingency (15%)</td><td>$50,000</td><td>$80,000</td><td>Currency, delays, regulatory</td></tr>
     <tr class="row-highlight"><td><strong>TOTAL</strong></td><td><strong>$395,000</strong></td><td><strong>$675,000</strong></td><td>Mango global min: ~$580K</td></tr>
   </table>
+  </div>
 
   <h3>Operating Cost Comparison — Syria vs. UAE vs. Egypt</h3>
   <div class="chart-container">
@@ -883,6 +1194,7 @@
   </div>
 
   <h3>Staffing Model (400 sqm Store)</h3>
+  <div class="table-wrap">
   <table>
     <tr><th>Role</th><th>Headcount</th><th>Monthly/Person</th><th>Annual Total</th></tr>
     <tr><td>Store Manager</td><td>1</td><td>$400</td><td>$4,800</td></tr>
@@ -893,6 +1205,7 @@
     <tr><td>Security</td><td>1</td><td>$100</td><td>$1,200</td></tr>
     <tr class="row-highlight"><td><strong>Total</strong></td><td><strong>10</strong></td><td><strong>$1,775</strong></td><td><strong>$21,300</strong></td></tr>
   </table>
+  </div>
 
   <h3>Margin Waterfall — Base Case</h3>
   <div class="chart-container">
@@ -905,6 +1218,7 @@
     <canvas id="marginChart"></canvas>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Metric</th><th>Mango Global</th><th>Syria Estimate</th><th>Notes</th></tr>
     <tr><td>Gross margin</td><td>60.7%</td><td>50–58%</td><td>Import duties & pricing pressure</td></tr>
@@ -913,6 +1227,7 @@
     <tr><td>Rent-to-revenue</td><td>&lt;15%</td><td>&lt;12%</td><td>Low Damascus rents</td></tr>
     <tr><td>Staff-to-revenue</td><td>&lt;8%</td><td>&lt;5%</td><td>Extremely competitive labor</td></tr>
   </table>
+  </div>
 </div>
 
 <!-- 12. REVENUE SCENARIOS -->
@@ -933,6 +1248,7 @@
     <canvas id="revenueChart"></canvas>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Metric</th><th>Conservative</th><th>Base Case</th><th>Optimistic</th></tr>
     <tr><td>Daily footfall</td><td>80</td><td>120</td><td>180</td></tr>
@@ -942,6 +1258,7 @@
     <tr><td>Monthly revenue</td><td>$7,200</td><td>$21,600</td><td>$60,750</td></tr>
     <tr class="row-highlight"><td><strong>Annual revenue</strong></td><td><strong>$86,400</strong></td><td><strong>$259,200</strong></td><td><strong>$729,000</strong></td></tr>
   </table>
+  </div>
 
   <h3>Payback Analysis</h3>
   <div class="chart-container">
@@ -962,6 +1279,7 @@
     <canvas id="riskChart"></canvas>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Risk</th><th>Severity</th><th>Trend</th><th>Mitigation</th></tr>
     <tr><td>Currency fluctuation</td><td><span class="badge b-high">HIGH</span></td><td>↗ Improving</td><td>USD-denominated leases, regular price adjustments, thin SYP exposure</td></tr>
@@ -975,6 +1293,7 @@
     <tr><td>Staffing</td><td><span class="badge b-low">LOW</span></td><td>↗ Positive</td><td>Large talent pool, returning diaspora with retail experience</td></tr>
     <tr><td>Landlord risk</td><td><span class="badge b-low">LOW</span></td><td>✓ Eliminated</td><td>NDS owns Galleria Hijaz</td></tr>
   </table>
+  </div>
 
   <div class="callout">
     <p><strong>Overall trajectory: Improving across all dimensions.</strong> Dec 2024 transition → May 2025 sanctions relief → Jun 2025 SWIFT → Dec 2025 Visa → Jan 2026 currency reform. Every major structural barrier has been addressed or is trending positively.</p>
@@ -993,6 +1312,7 @@
     <canvas id="ganttChart"></canvas>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Phase</th><th>Period</th><th>Actions</th><th>Milestone</th></tr>
     <tr><td>1. Agree</td><td>Q2 2026</td><td>Franchise agreement finalized. Store design approved.</td><td>Contract signed</td></tr>
@@ -1002,6 +1322,7 @@
     <tr><td>5. Expand</td><td>Aug 2027</td><td>Abu Remaneh Street standalone. 400 sqm.</td><td>Store 2 open</td></tr>
     <tr><td>6. Scale</td><td>2028–2029</td><td>Homs → Tartous. Complete 10-store network.</td><td>Full network</td></tr>
   </table>
+  </div>
 </div>
 
 <!-- 15. SOURCES -->
@@ -1011,6 +1332,7 @@
     <h2>Sources & References</h2>
   </div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>#</th><th>Source</th><th>Used For</th></tr>
     <tr><td>1</td><td>World Bank — Syria Macro Fiscal Assessment (July 2025)</td><td>GDP, GNI, poverty data</td></tr>
@@ -1034,6 +1356,7 @@
     <tr><td>19</td><td>NYT — "Bank Transfer Signals Syria Making Strides" (Jun 2025)</td><td>SWIFT context</td></tr>
     <tr><td>20</td><td>SyriaScopeTravel / ThisIsDimashq — Mall guides</td><td>Retail landscape</td></tr>
   </table>
+  </div>
 
   <div style="margin-top:60px; padding-top:30px; border-top:1px solid var(--border); font-size:13px; color:var(--text3);">
     <p>Prepared by NDS Investment / Samha Group — April 2026</p>
@@ -1045,6 +1368,34 @@
 </div><!-- END MAIN -->
 
 <script>
+// MOBILE NAV
+(function() {
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('navSidebar');
+  const overlay = document.getElementById('navOverlay');
+  const close = document.getElementById('navClose');
+
+  function openNav() {
+    nav.classList.add('open');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNav() {
+    nav.classList.remove('open');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', openNav);
+  close.addEventListener('click', closeNav);
+  overlay.addEventListener('click', closeNav);
+
+  // Close on nav link click
+  nav.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', closeNav);
+  });
+})();
+
 // COLOR PALETTE
 const gold = '#c8a96e';
 const goldLight = 'rgba(200,169,110,0.3)';
@@ -1232,6 +1583,7 @@ new Chart(document.getElementById('ageChart'), {
     responsive: true,
     plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Age Distribution (% of Population)', color: white, font: { size: 14, weight: 600 } } },
     scales: {
+
       y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v + '%' } },
       x: { grid: { display: false } }
     }
